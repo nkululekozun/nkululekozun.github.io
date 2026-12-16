@@ -10,9 +10,8 @@
 
   <!--
     =====================  HOW TO EDIT THIS PAGE  =====================
-    1. Photos: upload your project photos to the SAME folder as this file
-       (the repo root) and make sure the file names match the PROJECTS list
-       in the <script> at the bottom of this file. Search for "PROJECTS".
+    1. Project photos are loaded directly from the public GitHub repositories.
+       Their repository names and image filenames are listed in PROJECTS below.
     2. Search for "TODO" to find the few things only you can fill in
        (the two missing Kaggle certificate names, project details).
     3. To add another project, copy one block inside PROJECTS and edit it.
@@ -176,7 +175,15 @@
       color: var(--accent); font-weight: 600; font-size: .92rem;
     }
     .p-more:hover { text-decoration: underline; }
+
     .p-body .chips { margin-top: auto; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+    .repo-link, .pd-repo-link {
+      display: inline-block; color: var(--accent); font-weight: 700; font-size: .92rem;
+    }
+    .repo-link:hover, .pd-repo-link:hover { text-decoration: underline; }
+    .pd-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+
 
     /* ---------- Project modal ---------- */
     .proj-modal {
@@ -509,6 +516,7 @@
 
       <h4>Tools used</h4>
       <div class="chips" id="pd-tools"></div>
+      <div class="pd-links" id="pd-links"></div>
     </div>
   </dialog>
 
@@ -534,37 +542,100 @@
          ===================================================================== */
       var PROJECTS = [
         {
-          title: 'Smart House System',
-          badge: 'Final-year project',
+          title: 'Weather-Dependent Smart House',
+          badge: 'IoT & embedded systems',
           icon: '🏠',
-          summary: 'An IoT smart house that can be monitored and controlled from a phone through the Blynk platform.',
-          cover: 'smart-house-cover.jpg',
-          images: ['smart-house-1.jpg', 'smart-house-2.jpg', 'smart-house-3.jpg'],
-          /* TODO: check these steps match how YOUR build works and add details
-             (which sensors, which devices you control, which board you used) */
+          summary: 'An ESP32-based smart-home system that responds to rain, temperature and ambient light. It automates windows, clothesline movement and household appliances, with remote monitoring through Blynk.',
+          repo: 'https://github.com/nkululekozun/Weather-Dependent-Smart-House',
+          cover: 'Camera .jpg',
+          images: ['Camera .jpg', 'Camers.png', 'IMG-20260426-WA0048.jpg', 'IMG-20260426-WA0050(1).jpg', 'IMG-20260613-WA0067(1).jpg', 'IMG-20260613-WA0069.jpg', 'IMG_20260611_045459.jpg', 'IMG_20260611_045746.jpg', 'IMG_20260611_045833.jpg', 'IMG_20260612_214938.jpg', 'IMG_20260612_214941.jpg'],
           how: [
-            'Sensors and switches around the house are connected to a microcontroller, which reads their values.',
-            'The microcontroller connects to the internet and sends those readings to the Blynk cloud.',
-            'A Blynk dashboard on a phone shows the live readings and has controls for the connected devices.',
-            'When a control is used on the phone, the command travels back through the cloud and the microcontroller switches the matching device on or off.'
+            'Rain, ambient-light and temperature sensors continuously provide environmental readings to the ESP32.',
+            'The ESP32 applies the programmed thresholds and hysteresis to decide when an action is required.',
+            'Servo motors operate the window and clothesline mechanisms, while a relay module switches the fan and heater.',
+            'Sensor readings are sent over Wi-Fi to the Blynk dashboard for remote monitoring and manual override.'
           ],
-          tools: ['Blynk', 'IoT', 'Sensors', 'Microcontroller']
+          tools: ['ESP32', 'YL-83 rain sensor', 'LDR', 'DHT11', 'SG90 servos', 'Relay module', 'C++', 'Arduino IDE', 'Blynk']
         },
         {
-          title: 'Line-Tracking & Obstacle-Detection Robot Car',
-          badge: 'Second-year project',
-          icon: '🤖',
-          summary: 'A robot car that follows a line on the floor and detects obstacles in its path, built with sensors and programmed in Thonny.',
-          cover: 'robot-car-cover.jpg',
-          images: ['robot-car-1.jpg', 'robot-car-2.jpg', 'robot-car-3.jpg'],
-          /* TODO: check these steps match how YOUR car works and add details */
+          title: 'Automatic Flow Control System',
+          badge: 'Control systems & IoT',
+          icon: '💧',
+          summary: 'An ESP32-based water-flow monitoring and regulation prototype using a YF-S401 flow sensor, local LCD feedback and a custom web dashboard for remote monitoring and setpoint adjustment.',
+          repo: 'https://github.com/nkululekozun/Automatic-Flow-Control-System',
+          cover: 'IMG_20261010_060248.jpg',
+          images: ['IMG_20261010_060248.jpg', 'IMG_20261010_060556.jpg', 'IMG_20261010_060559.jpg', 'IMG_20261010_060929.jpg', 'IMG_20261011_165652.jpg', 'IMG_20261011_170104.jpg', 'IMG_20261105_012546.jpg', 'IMG_20261105_233619.jpg', 'IMG_20261106_134429.jpg', 'file_0000000006f082119cc2df06cac69952(1).png'],
           how: [
-            'Line sensors under the car detect whether they are over the dark line or the lighter floor.',
-            'The program, written in Thonny, reads the sensors and decides whether the car should go straight, turn left or turn right to stay on the line.',
-            'A distance sensor at the front checks for objects ahead.',
-            'When an obstacle is detected, the program reacts so the car does not hit it.'
+            'The YF-S401 flow sensor generates pulses as water passes through it.',
+            'The ESP32 counts the pulses and calculates the flow rate in litres per minute.',
+            'The LCD displays the flow rate, target setpoint and valve status, while a Wi-Fi web dashboard provides live monitoring and setpoint adjustment.',
+            'When a disturbance is detected, the prototype demonstrates simulated closed-loop recovery toward the target flow. The system also monitors pump operation and can indicate zero flow.'
           ],
-          tools: ['Thonny', 'Python', 'Sensors', 'Robotics']
+          tools: ['ESP32', 'YF-S401 flow sensor', 'MG995 servo', '12V DC pump', 'Relay module', '16×2 I2C LCD', 'Potentiometers', 'C++', 'ESPAsyncWebServer']
+        },
+        {
+          title: 'IR-Based Proximity Detector with 3-Level LED Indication',
+          badge: 'Analogue electronics',
+          icon: '📡',
+          summary: 'An analogue proximity detector that senses reflected infrared light and indicates whether an object is far, at a medium distance or very close using green, orange and red LEDs.',
+          repo: 'https://github.com/nkululekozun/IR-Based-Proximity-Detector-with-3-Level-LED-Indication',
+          cover: 'IMG_20250516_104548.jpg',
+          images: ['IMG_20250516_104548.jpg', 'IMG_20250521_072104.jpg', 'IMG_20250521_072106.jpg', 'IMG_20250521_072127.jpg', 'IMG_20250526_124622.jpg', 'IMG_20250526_124646.jpg', 'IMG_20250526_124651.jpg', 'IMG_20250526_124654.jpg', 'IMG_20250526_124702.jpg'],
+          how: [
+            'The IR LED emits infrared light toward the object.',
+            'The object reflects some of the infrared light back to the IR receiver; the reflected level changes with distance.',
+            'The receiver converts the detected light into a voltage, which is compared against three threshold levels.',
+            'The corresponding LED indicates the distance range: green for far, orange for medium and red for close.'
+          ],
+          tools: ['IR LED', 'IR receiver', 'LM324 op-amp', 'Transistors', 'LEDs', 'Resistors', 'Potentiometers', 'Capacitors', 'Proteus ARES']
+        },
+        {
+          title: 'Battery Charger with LED Indicator',
+          badge: 'Analogue electronics',
+          icon: '🔋',
+          summary: 'A 5V battery-charger circuit with analogue current detection and LED status indication. A green LED indicates charging, while a red LED indicates that charging is not taking place.',
+          repo: 'https://github.com/nkululekozun/Battery-Charger-LED-Indicator',
+          cover: 'IMG_20250412_145714.jpg',
+          images: ['IMG_20250412_145714.jpg', 'IMG_20250414_085749.jpg', 'IMG_20250414_085752.jpg', 'IMG_20250414_085757.jpg', 'IMG_20250414_085810.jpg', 'IMG_20250414_085834.jpg', 'IMG_20250414_085838.jpg'],
+          how: [
+            'A 5V DC supply powers the charger circuit and provides current to the connected battery.',
+            'An op-amp/comparator circuit detects whether charging current is flowing.',
+            'When current is flowing, the green LED turns on to indicate charging.',
+            'When no charging current is detected, the red LED indicates that the battery is not charging.'
+          ],
+          tools: ['5V DC supply', 'Battery holder', 'Op-amp / comparator', 'Potentiometer', 'Green LED', 'Red LED', 'Resistors', 'Capacitors', 'Veroboard']
+        },
+        {
+          title: 'Line-Tracking Obstacle-Detection Robot Car',
+          badge: 'Robotics & embedded programming',
+          icon: '🤖',
+          summary: 'A MicroPython robot car built around a Raspberry Pi Pico. It follows a black line using two IR sensors and detects nearby obstacles with an HC-SR04 ultrasonic sensor.',
+          repo: 'https://github.com/nkululekozun/Line-Tracking-Obstacle-Detection-Robot-Car',
+          cover: 'Screenshot_20261214_004206_PowerPoint.jpg',
+          images: ['Screenshot_20261214_004206_PowerPoint.jpg', 'Screenshot_20261214_004138_PowerPoint.jpg'],
+          how: [
+            'Two IR sensors continuously detect the black line and provide feedback for steering.',
+            'The Raspberry Pi Pico runs MicroPython logic to keep the robot aligned with the line.',
+            'The HC-SR04 ultrasonic sensor measures the distance to obstacles ahead.',
+            'When an obstacle is detected within 20 cm, the robot stops, reverses and turns to avoid it before attempting to find the line again.'
+          ],
+          tools: ['Raspberry Pi Pico', 'MicroPython', '2× IR line sensors', 'HC-SR04', 'L298N motor driver', 'DC motors', 'Thonny IDE']
+        },
+        {
+          title: 'RF Amplifier – 368 MHz BFP420',
+          badge: 'RF & microwave engineering',
+          icon: '📶',
+          summary: 'A 368 MHz radio-frequency amplifier designed around a BFP420 NPN transistor. The design uses stability analysis and 50-ohm input/output matching, followed by PCB construction and measurement.',
+          repo: 'https://github.com/nkululekozun/RF-Amplifier-368MHz-BFP420',
+          cover: 'IMG-20261214-WA4551.jpg',
+          images: ['IMG-20261214-WA4551.jpg', 'IMG-20261214-WA0695.jpg', 'IMG-20261214-WA4338.jpg', 'IMG-20261214-WA8902.jpg'],
+          how: [
+            'The transistor S-parameter model is analysed to understand its RF behaviour at the target frequency.',
+            'A stabilising resistor is included to achieve unconditional stability (K greater than 1).',
+            'Input and output matching networks are designed to transform the source and load impedances to 50 ohms.',
+            'The PCB is constructed and tested with a network analyser. The README reports a measured gain of 20.53 dB at 368 MHz.'
+          ],
+          tools: ['BFP420 transistor', 'AWR Microwave Office', 'S-parameter analysis', '50 Ω matching networks', 'RF PCB', 'SMA connectors', 'Network analyser']
         }
       ];
 
@@ -607,12 +678,17 @@
         d.appendChild(el('span', '', label || 'Photo coming soon'));
         return d;
       }
-      function loadImg(src, alt, onFail) {
+      function imageUrl(p, filename) {
+        return 'https://raw.githubusercontent.com/nkululekozun/' +
+          p.repo.split('/').pop() + '/main/' + encodeURIComponent(filename).replace(/%2F/g, '/');
+      }
+      function loadImg(p, filename, alt, onFail) {
         var img = new Image();
         img.alt = alt || '';
+        img.loading = 'lazy';
         img.decoding = 'async';
         img.addEventListener('error', onFail);
-        img.src = src;
+        img.src = imageUrl(p, filename);
         return img;
       }
 
@@ -626,7 +702,7 @@
 
         function show(src) {
           main.textContent = '';
-          main.appendChild(loadImg(src, p.title + ' photo', function () {
+          main.appendChild(loadImg(p, src, p.title + ' photo', function () {
             main.textContent = '';
             main.appendChild(placeholder(p.icon, 'Project photos coming soon'));
           }));
@@ -635,7 +711,7 @@
           var b = el('button', 'g-thumb');
           b.type = 'button';
           b.setAttribute('aria-label', 'Show photo ' + (i + 1));
-          b.appendChild(loadImg(src, '', function () { if (b.parentNode) b.parentNode.removeChild(b); }));
+          b.appendChild(loadImg(p, src, '', function () { if (b.parentNode) b.parentNode.removeChild(b); }));
           b.addEventListener('click', function () {
             show(src);
             var all = thumbs.querySelectorAll('.g-thumb');
@@ -657,6 +733,18 @@
         p.how.forEach(function (s) { how.appendChild(el('li', '', s)); });
         var tools = $('pd-tools'); tools.textContent = '';
         p.tools.forEach(function (t) { tools.appendChild(el('span', 'chip', t)); });
+        var projectLinks = $('pd-links');
+        projectLinks.textContent = '';
+        var repoLink = el('a', 'pd-repo-link', 'View GitHub repository ↗');
+        repoLink.href = p.repo;
+        repoLink.target = '_blank';
+        repoLink.rel = 'noopener';
+        projectLinks.appendChild(repoLink);
+        var readmeLink = el('a', 'pd-repo-link', 'Read project README ↗');
+        readmeLink.href = p.repo + '#readme';
+        readmeLink.target = '_blank';
+        readmeLink.rel = 'noopener';
+        projectLinks.appendChild(readmeLink);
         document.body.style.overflow = 'hidden';
         if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
         dialog.scrollTop = 0;
@@ -679,7 +767,7 @@
         coverBtn.type = 'button';
         coverBtn.setAttribute('aria-label', 'Open details for ' + p.title);
         var cover = el('div', 'cover');
-        cover.appendChild(loadImg(p.cover, '', function () {
+        cover.appendChild(loadImg(p, p.cover, '', function () {
           cover.textContent = '';
           cover.appendChild(placeholder(p.icon, 'Project photo coming soon'));
         }));
@@ -700,6 +788,14 @@
         var chips = el('div', 'chips');
         p.tools.forEach(function (t) { chips.appendChild(el('span', 'chip', t)); });
         body.appendChild(chips);
+        var actions = el('div', 'project-actions');
+        var repo = el('a', 'repo-link', 'View GitHub repository ↗');
+        repo.href = p.repo;
+        repo.target = '_blank';
+        repo.rel = 'noopener';
+        repo.addEventListener('click', function (event) { event.stopPropagation(); });
+        actions.appendChild(repo);
+        body.appendChild(actions);
         card.appendChild(body);
 
         [coverBtn, title, more].forEach(function (b) {
