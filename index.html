@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nkululeko Zungu | Electronics and Computer Engineering Graduate</title>
+  <meta name="description" content="Portfolio of Nkululeko Zungu, a BTech Electronics and Computer Engineering graduate from Durban University of Technology, seeking a graduate internship or junior engineer role.">
+  <meta name="theme-color" content="#0b1220">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    =====================  THINGS FOR YOU TO EDIT  =====================
+    1. Search this file for "TODO" and replace each placeholder
+       (email, phone, LinkedIn, project details, project links).
+    2. Keep profile.jpeg in the same folder as this file.
+    3. Optional: upload your CV as "Nkululeko-Zungu-CV.pdf" to the same
+       folder so the "Download CV" button works.
+    ====================================================================
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #0f172a;
+      --muted: #52617a;
+      --border: #dbe3ef;
+      --accent: #0e7490;
+      --accent-strong: #0b5c73;
+      --accent-soft: rgba(14, 116, 144, .12);
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+      --grid: rgba(15, 23, 42, .05);
+      --radius: 16px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #162238;
+      --text: #e6edf7;
+      --muted: #9fb0c8;
+      --border: #22304a;
+      --accent: #22d3ee;
+      --accent-strong: #67e8f9;
+      --accent-soft: rgba(34, 211, 238, .14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --grid: rgba(148, 163, 184, .07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s, color .3s;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+    section { padding: 88px 0; }
+    .section-head { margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+    .lead { color: var(--muted); max-width: 62ch; margin-top: 10px; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff;
+      padding: 8px 14px; border-radius: 8px; z-index: 200;
+    }
+    .skip-link:focus { left: 8px; }
+
+    /* ---------- Navigation ---------- */
+    header.site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -.01em; }
+    .brand span { color: var(--accent); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-links a {
+      display: block; padding: 8px 14px; border-radius: 999px;
+      color: var(--muted); font-weight: 500; font-size: .95rem;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+    .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; font-size: 1.05rem;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .menu-btn { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 72px 0 88px;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 38px 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: .85rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .25);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; }
+    .hero h1 .name { color: var(--accent); }
+    .hero .role { margin-top: 14px; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; color: var(--muted); }
+    .hero .summary { margin-top: 18px; max-width: 58ch; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .98rem;
+      border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px var(--accent-soft); }
+    html[data-theme="dark"] .btn-primary { color: #06222a; }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .quick-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; color: var(--muted); font-size: .92rem; }
+    .quick-facts li { list-style: none; display: flex; align-items: center; gap: 8px; }
+
+    .photo-wrap { justify-self: center; position: relative; }
+    .photo-ring {
+      width: clamp(220px, 28vw, 320px); aspect-ratio: 1; border-radius: 50%; padding: 6px;
+      background: conic-gradient(from 200deg, var(--accent), #2563eb, #7c3aed, var(--accent));
+      box-shadow: var(--shadow);
+    }
+    .photo-ring img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      border: 6px solid var(--bg); background: var(--surface-2);
+    }
+    .photo-tag {
+      position: absolute; bottom: 6px; right: -6px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+      border-radius: 14px; padding: 8px 14px; font-size: .82rem; font-weight: 600;
+    }
+    .photo-tag small { display: block; color: var(--muted); font-weight: 500; }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: 40px; align-items: start; }
+    .about-text p { color: var(--muted); }
+    .about-text p + p { margin-top: 16px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .info-card h3 { font-size: 1rem; margin-bottom: 14px; }
+    .info-list { list-style: none; display: grid; gap: 14px; }
+    .info-list li { display: grid; gap: 2px; font-size: .95rem; }
+    .info-list b { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    /* ---------- Skills ---------- */
+    #skills { background: var(--surface-2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 700px) { .skills-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
+    .card .icon {
+      width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft);
+      display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+    }
+
+    /* ---------- Projects ---------- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px; }
+    .project { display: flex; flex-direction: column; }
+    .project .meta { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .project ul { margin: 14px 0 0 18px; color: var(--muted); font-size: .94rem; }
+    .project ul li + li { margin-top: 6px; }
+    .project .chips { margin-top: auto; padding-top: 18px; }
+    .project .links { margin-top: 16px; display: flex; gap: 16px; font-weight: 600; font-size: .92rem; }
+
+    /* ---------- Timeline ---------- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .timeline { position: relative; padding-left: 26px; border-left: 2px solid var(--border); display: grid; gap: 30px; }
+    .t-item { position: relative; }
+    .t-item::before {
+      content: ""; position: absolute; left: -35px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 4px solid var(--accent);
+    }
+    .t-date { font-size: .82rem; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+    .t-item h3 { font-size: 1.08rem; margin-top: 2px; }
+    .t-org { color: var(--muted); font-size: .94rem; font-weight: 500; }
+    .t-item p { color: var(--muted); font-size: .94rem; margin-top: 8px; }
+    .col-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 26px; }
+    .cert-list { display: grid; gap: 12px; margin-top: 34px; }
+    .cert {
+      display: flex; align-items: center; gap: 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .cert .c-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; font-size: 1.2rem; }
+    .cert b { display: block; font-size: .98rem; }
+    .cert span { color: var(--muted); font-size: .86rem; }
+
+    /* ---------- Contact ---------- */
+    #contact { background: var(--surface-2); }
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: clamp(28px, 5vw, 56px); box-shadow: var(--shadow); text-align: center;
+    }
+    .contact-box p { color: var(--muted); max-width: 56ch; margin: 12px auto 0; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 34px; text-align: left; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      transition: border-color .2s, transform .2s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .contact-item .c-icon { font-size: 1.4rem; }
+    .contact-item small { display: block; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .contact-item span { font-weight: 600; word-break: break-word; }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    /* ---------- Reveal animation ---------- */
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card, .contact-item { transition: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      section { padding: 68px 0; }
+      .hero-grid, .about-grid, .two-col { grid-template-columns: 1fr; }
+      .hero-grid { gap: 40px; }
+      .photo-wrap { order: -1; }
+      .two-col { gap: 56px; }
+    }
+    @media (max-width: 780px) {
+      .menu-btn { display: grid; }
+      .nav-links {
+        position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+        background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 4%;
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 14px; border-radius: 10px; }
+    }
+    @media print {
+      header.site-header, .hero-actions, .icon-btn { display: none; }
+      section { padding: 28px 0; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Nkululeko Zungu, home">Nkululeko<span>.</span>Zungu</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">🌙</button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Available to start immediately</span>
+          <h1>Hi, I'm <span class="name">Nkululeko Zungu</span></h1>
+          <p class="role">BTech Graduate, Electronics and Computer Engineering</p>
+          <p class="summary">
+            I am seeking an entry-level opportunity as a Graduate Intern or Junior Engineer.
+            I build practical electronics and IoT solutions, and I bring Python and SQL skills,
+            a problem-solving mindset and a strong work ethic to every project.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="#projects">View my projects</a>
+            <!-- TODO: upload your CV as Nkululeko-Zungu-CV.pdf, or delete this button -->
+            <a class="btn btn-ghost" href="Nkululeko-Zungu-CV.pdf" download>Download CV</a>
+          </div>
+          <ul class="quick-facts">
+            <li>📍 Durban, South Africa</li>
+            <li>🎓 Durban University of Technology</li>
+            <li>🚗 Code 10 driver's licence</li>
+          </ul>
+        </div>
+
+        <div class="photo-wrap">
+          <div class="photo-ring">
+            <img src="profile.jpeg" alt="Portrait of Nkululeko Zungu" width="320" height="320">
+          </div>
+          <div class="photo-tag">BTech 2026<small>Electronics &amp; Computer Eng.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">About me</span>
+          <h2>Motivated, reliable and ready to contribute</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I am a BTech graduate in Electronics and Computer Engineering from Durban University of
+              Technology, who successfully fulfilled all academic requirements for the qualification in 2026.
+              I am seeking an entry-level opportunity as a Graduate Intern or Junior Engineer, and I am
+              available to start immediately.
+            </p>
+            <p>
+              Through hands-on projects, I have developed strong problem-solving, analytical and technical
+              skills. My customer-facing delivery role has also strengthened my communication, time
+              management and attention to detail.
+            </p>
+            <p>
+              I am proficient with computers and new technology, a dependable team member, and committed to
+              learning quickly and adding value to your organisation from day one.
+            </p>
+          </div>
+
+          <aside class="info-card reveal">
+            <h3>Quick facts</h3>
+            <ul class="info-list">
+              <li><b>Qualification</b>BTech: Electronics and Computer Engineering</li>
+              <li><b>Institution</b>Durban University of Technology</li>
+              <li><b>Looking for</b>Graduate Intern / Junior Engineer</li>
+              <li><b>Availability</b>Immediately</li>
+              <li><b>Location</b>Durban, South Africa</li>
+              <li><b>Driver's licence</b>Code 10 (valid)</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Skills</span>
+          <h2>What I bring to the team</h2>
+          <p class="lead">A mix of technical ability built through projects and certificates, and professional skills built in a customer-facing role.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card reveal">
+            <div class="icon">🔌</div>
+            <h3>Electronics &amp; Embedded</h3>
+            <p>Designing and building circuits that combine sensors, controllers and software to solve real problems.</p>
+            <div class="chips">
+              <span class="chip">Electronics engineering</span>
+              <span class="chip">Sensors</span>
+              <span class="chip">Robotics</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">🌐</div>
+            <h3>IoT &amp; Automation</h3>
+            <p>Connecting hardware to the cloud so devices can be monitored and controlled remotely.</p>
+            <div class="chips">
+              <span class="chip">Internet of Things</span>
+              <span class="chip">Blynk</span>
+              <span class="chip">Smart home</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">🐍</div>
+            <h3>Programming &amp; Data</h3>
+            <p>Writing Python and querying data with SQL, backed by Kaggle certificates.</p>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Thonny</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">🤝</div>
+            <h3>Professional Skills</h3>
+            <p>Developed through project work and a customer-facing delivery role.</p>
+            <div class="chips">
+              <span class="chip">Problem solving</span>
+              <span class="chip">Analytical thinking</span>
+              <span class="chip">Communication</span>
+              <span class="chip">Time management</span>
+              <span class="chip">Attention to detail</span>
+              <span class="chip">Teamwork</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Projects</span>
+          <h2>Hands-on engineering work</h2>
+          <p class="lead">Projects from my studies at Durban University of Technology.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- TODO: add 2-3 more bullet points about what YOUR smart house does
+               (for example which sensors, which controller, what you can control in the Blynk app) -->
+          <article class="card project reveal">
+            <div class="meta">Final-year project</div>
+            <h3>Smart House System</h3>
+            <p>An IoT-based smart home system that lets a user monitor and control the house remotely through the Blynk platform.</p>
+            <ul>
+              <li>Built to connect household devices to a mobile dashboard.</li>
+              <li>Combined electronics hardware with IoT software for remote control and monitoring.</li>
+              <!-- TODO: add your own detail here -->
+            </ul>
+            <div class="chips">
+              <span class="chip">IoT</span>
+              <span class="chip">Blynk</span>
+              <span class="chip">Electronics</span>
+            </div>
+            <!-- TODO: add a link, photo or video if you have one
+            <div class="links"><a href="#">Watch demo →</a></div> -->
+          </article>
+
+          <!-- TODO: add detail about the robot car (which controller, how it reacts to obstacles, what you learned) -->
+          <article class="card project reveal">
+            <div class="meta">Second-year project</div>
+            <h3>Line-Tracking &amp; Obstacle-Detection Robot Car</h3>
+            <p>A robot car that follows a line and detects obstacles in its path, built with sensors and programmed using Thonny.</p>
+            <ul>
+              <li>Integrated sensors with a controller to guide the car automatically.</li>
+              <li>Wrote and tested the control program in Python.</li>
+              <!-- TODO: add your own detail here -->
+            </ul>
+            <div class="chips">
+              <span class="chip">Robotics</span>
+              <span class="chip">Sensors</span>
+              <span class="chip">Python</span>
+              <span class="chip">Thonny</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE & EDUCATION ===================== -->
+    <section id="experience" style="background: var(--surface-2);">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Background</span>
+          <h2>Education &amp; experience</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="reveal">
+            <h3 class="col-title">🎓 Education</h3>
+            <div class="timeline">
+              <div class="t-item">
+                <div class="t-date">Completed 2026</div>
+                <h3>Bachelor of Technology: Electronics and Computer Engineering</h3>
+                <div class="t-org">Durban University of Technology</div>
+                <p>Completed all academic requirements for the qualification in 2026.</p>
+              </div>
+            </div>
+
+            <div class="cert-list">
+              <h3 class="col-title" style="margin:10px 0 0;">📜 Certificates</h3>
+              <div class="cert">
+                <div class="c-icon">🐍</div>
+                <div><b>Python</b><span>Kaggle</span></div>
+              </div>
+              <div class="cert">
+                <div class="c-icon">🗄️</div>
+                <div><b>SQL</b><span>Kaggle</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <h3 class="col-title">💼 Experience</h3>
+            <div class="timeline">
+              <div class="t-item">
+                <div class="t-date">Nov 2024 – Feb 2025</div>
+                <h3>Delivery Team Assistant</h3>
+                <div class="t-org">Royal Pharmacy, Pietermaritzburg</div>
+                <p>Customer-facing role that strengthened my communication, time management and attention to detail.</p>
+                <!-- TODO: add 1-2 more bullet points about your daily duties if you like -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's work together</h2>
+          <p>I am available to start immediately. If you have a graduate internship or junior engineering opening, I would love to hear from you.</p>
+
+          <div class="contact-grid">
+            <!-- TODO: replace each placeholder below with your real details -->
+            <a class="contact-item" href="mailto:your.email@example.com">
+              <span class="c-icon">✉️</span>
+              <div><small>Email</small><span>your.email@example.com</span></div>
+            </a>
+            <a class="contact-item" href="tel:+27000000000">
+              <span class="c-icon">📞</span>
+              <div><small>Phone</small><span>+27 00 000 0000</span></div>
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/your-linkedin-name" target="_blank" rel="noopener">
+              <span class="c-icon">💼</span>
+              <div><small>LinkedIn</small><span>Your LinkedIn profile</span></div>
+            </a>
+            <a class="contact-item" href="https://github.com/nkululekozun" target="_blank" rel="noopener">
+              <span class="c-icon">💻</span>
+              <div><small>GitHub</small><span>github.com/nkululekozun</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Nkululeko Zungu · Durban, South Africa</div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* ---- Theme (light / dark) ---- */
+      var toggle = document.getElementById('theme-toggle');
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        toggle.textContent = t === 'dark' ? '☀️' : '🌙';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', t === 'dark' ? '#0b1220' : '#f6f8fc');
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      /* ---- Mobile menu ---- */
+      var menuBtn = document.getElementById('menu-btn');
+      var links = document.getElementById('nav-links');
+      menuBtn.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.textContent = open ? '✕' : '☰';
+      });
+      links.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          links.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.textContent = '☰';
+        }
+      });
+
+      /* ---- Reveal on scroll ---- */
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* ---- Highlight current section in the nav ---- */
+      var navLinks = document.querySelectorAll('.nav-links a');
+      var sections = Array.prototype.map.call(navLinks, function (a) {
+        return document.querySelector(a.getAttribute('href'));
+      });
+      function onScroll() {
+        var y = window.scrollY + 120, current = -1;
+        sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+        navLinks.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---- Footer year ---- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
