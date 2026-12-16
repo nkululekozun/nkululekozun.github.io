@@ -122,7 +122,8 @@
     .btn-light { background: var(--btn-light-bg); color: var(--btn-light-text); border-color: var(--border); }
 
     /* ---------- About + spec sheet ---------- */
-    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; align-items: start; }
+    @media (min-width: 921px) { .about-grid .spec { order: -1; } }
     .about-text p { color: var(--muted); font-size: 1.05rem; }
     .about-text p + p { margin-top: 16px; }
     .spec {
