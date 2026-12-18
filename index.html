@@ -8,16 +8,6 @@
   <meta name="theme-color" content="#0f1a2e">
   <script>document.documentElement.classList.add('js');</script>
 
-  <!--
-    =====================  HOW TO EDIT THIS PAGE  =====================
-    1. Project photos are loaded directly from the public GitHub repositories.
-       Their repository names and image filenames are listed in PROJECTS below.
-    2. Search for "TODO" to find the few things only you can fill in
-       (the two missing Kaggle certificate names, project details).
-    3. To add another project, copy one block inside PROJECTS and edit it.
-    ====================================================================
-  -->
-
   <style>
     :root {
       --bg: #f2f5f9;
@@ -183,7 +173,6 @@
     }
     .repo-link:hover, .pd-repo-link:hover { text-decoration: underline; }
     .pd-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
-
 
     /* ---------- Project modal ---------- */
     .proj-modal {
@@ -532,14 +521,6 @@
         return e;
       }
 
-      /* =====================================================================
-         PROJECTS  (edit this list)
-         - cover:  the picture shown on the project card
-         - images: the pictures shown when someone clicks the project title
-         - Upload the photos to the same folder as index.html and use the
-           exact file names here (including .jpg / .jpeg / .png).
-         - A friendly placeholder shows until the photos are uploaded.
-         ===================================================================== */
       var PROJECTS = [
         {
           title: 'Weather-Dependent Smart House',
@@ -572,6 +553,31 @@
             'When a disturbance is detected, the prototype demonstrates simulated closed-loop recovery toward the target flow. The system also monitors pump operation and can indicate zero flow.'
           ],
           tools: ['ESP32', 'YF-S401 flow sensor', 'MG995 servo', '12V DC pump', 'Relay module', '16×2 I2C LCD', 'Potentiometers', 'C++', 'ESPAsyncWebServer']
+        },
+        {
+          title: 'Smart House Sensor Data Logger (SQLite)',
+          badge: 'Databases & data analysis',
+          icon: '🗄️',
+          summary: 'A SQLite relational database project analysing 14 days of simulated ESP32 smart-home sensor and actuator data using Python, normalised tables and 10 SQL queries including LAG() window functions.',
+          repo: 'https://github.com/nkululekozun/smart-house-sensor-database',
+          cover: 'q1_daily_temp.png.jpg',
+          images: [
+            'q1_daily_temp.png.jpg',
+            'q2_above_27.png.jpg',
+            'q3_fan_heater_on.png.jpg',
+            'q4_rain_window.png.jpg',
+            'q5_hottest_hour.png.png',
+            'q6_light_levels.png.jpg',
+            'q7_lag_change.png.jpg',
+            'q10_events_summary.png.jpg'
+          ],
+          how: [
+            'A Python generator script simulates 14 days of realistic temperature, rain, and light readings following the Smart House ESP32 control rules.',
+            'The data is stored in a normalised SQLite database with four linked tables: devices, sensors, readings, and actuator_events.',
+            'SQL queries analyse the data using aggregations (AVG, MAX, MIN, COUNT, GROUP BY) and joins to correlate rain with window closures.',
+            'Advanced queries use window functions such as LAG() to calculate day-over-day temperature changes and identify the hottest hours of the day.'
+          ],
+          tools: ['SQLite', 'SQL', 'Python', 'DB Browser for SQLite', 'LAG() Window Functions', 'Relational Database Design']
         },
         {
           title: 'IR-Based Proximity Detector with 3-Level LED Indication',
